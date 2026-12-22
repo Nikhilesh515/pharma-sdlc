@@ -1,4 +1,4 @@
-# Desktop (C:\Pharma\pharma-mes) conventions for the Claude SDLC
+# Desktop (pharma-mes) conventions for the Claude SDLC
 
 Read-only static analysis, 22/12/2026, branch `fix/develop/produtSetupParity`. Nothing built, run or queried. Counts are grep-based, so read them as approximate. Paths are relative to `pharma-mes/`.
 
@@ -116,7 +116,7 @@ Short names used below:
 | Tests: Integration.Tests, UI.Tests | Do not exist; real: ServiceLayer.Tests, pharma-mes.UITests, UIAutomation.Tests (not in sln) |
 | "DAL = pl_*Row.cs + repositories"; "DomainLayer = domain entities" | Repositories live in ServiceLayer/Data Access; table rows live in DAL |
 | Solution list | Omits ImportExport, PharmaProDiagnostics |
-| "../docs/desktop/modules, ../docs/DATABASE.md, MASTER-DOCUMENTATION-GUIDE.md, patterns/desktop-ui-conventions.md" | None exist at C:\Pharma\docs |
+| "../docs/desktop/modules, ../docs/DATABASE.md, MASTER-DOCUMENTATION-GUIDE.md, patterns/desktop-ui-conventions.md" | None exist at docs |
 | "../api/CLAUDE.md", "desktop-app/" | Folders are pharma-mes-web, pharma-mes |
 | "Every state-changing repository method calls into pl_esignature_logs" | A rule, not uniformly true; atomicity also varies |
 | "Date captured via GETDATE()" | Via GetServerDate(); DateTime.Now also present |

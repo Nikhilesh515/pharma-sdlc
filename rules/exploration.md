@@ -28,3 +28,7 @@ Never carry a pattern from one platform to the other, or from an earlier plan or
 - Use Sonnet sub-agents for broad or parallel exploration. Judgement stays in the main session.
 - Give each a narrow scope, read-only unless stated otherwise.
 - Verify their important claims and counts before relying on them.
+
+## In the running app
+
+Exploring is read-only: read dialog text, then cancel. Never confirm, save, approve or submit. Navigate by clicks, as a user would. Mutations belong to testing.

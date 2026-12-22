@@ -20,9 +20,29 @@ This repo sits beside the code repos in one workspace folder.
 |---|---|---|
 | `rules/` | Rules every task follows | written |
 | `reference/exploration/` | Survey of the code and tooling, 2026-12-22 (background, not rules) | written |
-| `conventions/` | How each platform is built | step 2 |
-| `templates/`, `workflows/` | Document skeletons and task flows | step 3 |
-| `skills/`, `agents/`, `scripts/`, plugin manifest | Commands and tooling | step 4 |
-| `kb/` | Knowledge base and open questions, filled as modules are documented | step 4 |
+| `conventions/` | How each platform is built: web API, Angular UI, desktop, shared database, e-signature and permissions | written |
+| `templates/` | Document skeletons | written |
+| `workflows/` | Feature, change request, bug fix, document a module, release | written |
+| `skills/` | Commands: `/pharma:start`, `resume`, `explore`, `plan-phase`, `implement`, `test`, `report`, `change-request`, `bug-fix`, `absorb-module`, `build-release` | written |
+| `agents/` | API, UI and desktop explorers, plan reviewer, UI tester, step walkthrough, action-recipient wiring | written |
+| `scripts/` | Coverage page, step report, document lint | written |
+| `kb/` | Module pages and open questions | empty, filled as work happens |
+
+## Set up
+
+From the workspace root, inside Claude Code:
+
+```
+/plugin marketplace add ./pharma-sdlc
+/plugin install pharma@pharma-sdlc
+```
+
+Then:
+
+1. Copy `workspace-CLAUDE.md` to `CLAUDE.md` in the workspace root.
+2. Merge `settings.example.json` into the workspace `.claude/settings.json`.
+3. Put your test login and machine-specific notes in `CLAUDE.local.md` in the workspace root. It is never shared.
+
+After changing the plugin, run `/plugin marketplace update pharma-sdlc`.
 
 The `CLAUDE.md` files in the three code repos are partly out of date. Where they disagree with the working tree, the code wins.

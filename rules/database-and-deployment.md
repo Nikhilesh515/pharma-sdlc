@@ -20,5 +20,6 @@
 - **Web API:** EF Core through `IRepository<T>` and LINQ. No stored procedures or raw SQL.
   - Exception 1: `sp_getapplock` for concurrency locks only.
   - Exception 2: Report Center reports, which run stored procedures. This covers reports only.
+  - The shared number generator runs `sp_GetAndIncrementSequence` internally. Call the existing service; do not copy the pattern.
   - Existing raw SQL elsewhere is legacy. Do not extend it or cite it as a pattern.
 - **Desktop:** View, Presenter, Service, Repository; stored procedures (Dapper where the module already uses it).

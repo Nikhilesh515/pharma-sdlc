@@ -98,7 +98,7 @@ Surveyed read-only on branch feat/printSlipFlowFixes/QcHoldPoint (dirty tree). P
 
 ## 16. Commit style
 - About 60% of recent non-merge subjects use Conventional Commits (`feat(scope):`, `fix(scope):`; 178 of 300); newest ones are plain sentence-case descriptions ("Add the Batch Disposition page and its first-level menu entry"). User rules override: no phase/plan ids, no Co-Authored-By (history has ~100 such lines), commit/push only when asked.
-- Branches: feat/... fix/... merge/...; prefixes do not imply ancestry (C:\Pharma\CLAUDE.md).
+- Branches: feat/... fix/... merge/...; prefixes do not imply ancestry (CLAUDE.md).
 
 ## 17. Do NOT copy
 1. HttpClient calls inside components.

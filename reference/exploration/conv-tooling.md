@@ -3,14 +3,14 @@ Read-only, 2026-12-22. Passwords seen in CLAUDE.md, memory and agent files are d
 "M:" = memory file in ~\.claude\projects\C--Pharma\memory.
 
 ## 1. Git and versioning
-- Git repos under C:\Pharma: pharma-mes (branch fix/develop/produtSetupParity), pharma-mes-web and pharma-mes-web-ui (feat/printSlipFlowFixes/QcHoldPoint), pharma-mes-docs.wiki (no commits), agentic-dev-workspace, trade-finance-knowledge-base(+.wiki). All three product repos have uncommitted work (local config, LDAP bypass files).
-- C:\Pharma itself is NOT a repo: root CLAUDE.md, root .claude (2 agents, 1 skill) and C:\Pharma\docs are unversioned. C:\Pharma\pharma-sdlc exists, empty, not a repo.
+- Git repos under the workspace: pharma-mes (branch fix/develop/produtSetupParity), pharma-mes-web and pharma-mes-web-ui (feat/printSlipFlowFixes/QcHoldPoint), pharma-mes-docs.wiki (no commits), agentic-dev-workspace, trade-finance-knowledge-base(+.wiki). All three product repos have uncommitted work (local config, LDAP bypass files).
+- the workspace itself is NOT a repo: root CLAUDE.md, root .claude (2 agents, 1 skill) and docs are unversioned. pharma-sdlc exists, empty, not a repo.
 - .claude/ is gitignored in web and UI, but some files are tracked anyway (agents, commands, settings.local.json, test-config.json).
 
 ## 2. Instruction files
 | File | Content | Problems |
 |---|---|---|
-| C:\Pharma\CLAUDE.md | repo map, env, hard rules, web=EF vs desktop=SP, 7-stage FDS workflow, 3 gates, autonomous mode, coverage files | holds a test password; FDS-specific "current work" section mixed with process |
+| CLAUDE.md | repo map, env, hard rules, web=EF vs desktop=SP, 7-stage FDS workflow, 3 gates, autonomous mode, coverage files | holds a test password; FDS-specific "current work" section mixed with process |
 | pharma-mes-web-ui\CLAUDE.md | UI rules: rulebook, messageDialog, guards, proxies, dates, both UAT DBs | cites ../api/CLAUDE.md, ../docs/web/*, ../docs/DATABASE.md, ../tests/e2e; none exist at those paths |
 | pharma-mes-web\CLAUDE.md | titled/written for the Angular app; top has "DB changes to BOTH UAT databases" | wrong stack for the API repo; says ngx-bootstrap modals (UI file says MatDialog); shows messageDialog.warn() but only warning() exists (message-dialog.service.ts:133) |
 | pharma-mes\CLAUDE.md | MVP+Repository+Service, menu from frmMain.designer, messageDialog, e-sign log on every write, RowVersion, pl_combo_value | says .NET Framework (PharmaPro targets net8.0-windows); cites ../docs/desktop, MASTER-DOCUMENTATION-GUIDE.md (absent) |
@@ -19,9 +19,9 @@ Read-only, 2026-12-22. Passwords seen in CLAUDE.md, memory and agent files are d
 ## 3. Agents, skills, commands, hooks
 | Item | Reuse verdict |
 |---|---|
-| C:\Pharma\.claude\agents\action-recipient-wiring.md | Strong pattern: two-call handshake (analyse+stop, then implement), file:line citations, seed-script ownership boundary (action/cycle yes, recipient assignment never), fail-closed DB guard. Domain knowledge worth moving into the sdlc KB |
-| C:\Pharma\.claude\agents\mes-step-walkthrough.md | Reuse for exploration/absorption: sub-agent split (haiku UI sweep, sonnet UI->API, API->DB), read-only browser, output docs\walkthroughs\<module>\<sub>\NN-step.html (9 exist). Restarts servers itself (conflict) |
-| C:\Pharma\.claude\skills\build-release | Reuse as is: builds from committed refs via git archive, DB-script/web.config caution report, never deploys |
+| .claude\agents\action-recipient-wiring.md | Strong pattern: two-call handshake (analyse+stop, then implement), file:line citations, seed-script ownership boundary (action/cycle yes, recipient assignment never), fail-closed DB guard. Domain knowledge worth moving into the sdlc KB |
+| .claude\agents\mes-step-walkthrough.md | Reuse for exploration/absorption: sub-agent split (haiku UI sweep, sonnet UI->API, API->DB), read-only browser, output docs\walkthroughs\<module>\<sub>\NN-step.html (9 exist). Restarts servers itself (conflict) |
+| .claude\skills\build-release | Reuse as is: builds from committed refs via git archive, DB-script/web.config caution report, never deploys |
 | web-ui\.claude\agents: playwright-test, sheets-updater, sheets-watcher, spec-sync, SETUP.md, test-config.json | Google-Sheet driven Playwright suite (test2/, ~17 specs). Uses mcp__playwright__* tool names while the installed plugin exposes mcp__plugin_playwright_playwright__*; default password differs from root CLAUDE.md; needs rework before reuse |
 | validation-gates.md (web and UI) | generic template, "iterate until all tests pass"; low value |
 | commands\analyze-performance.md (web and UI) | 8-line stub; drop |
@@ -40,7 +40,7 @@ Read-only, 2026-12-22. Passwords seen in CLAUDE.md, memory and agent files are d
 NOT installed. It is only listed in the claude-plugins-official marketplace (URL source github.com/obra/superpowers, pinned sha), so no skill content is on disk. Marketplace description: brainstorming, subagent-driven development with built-in code review, systematic debugging, red/green TDD, authoring and testing skills.
 Evidence teammates used it: docs\superpowers\{specs,plans} in pharma-mes (2 specs), pharma-mes-web (5 specs, 5 plans), pharma-mes-web-ui (1 spec). Plans carry "REQUIRED SUB-SKILL: superpowers:subagent-driven-development or superpowers:executing-plans", Goal/Architecture/Global Constraints and checkbox tasks. Authors in git include other developers and the user. The sdlc should decide: adopt, or stay with the four-doc phase format (do not run both).
 
-## 5. C:\Pharma\docs: how work was produced
+## 5. docs: how work was produced
 - FDS work: docs\FDSChanges\<master plan>.md + Phase-N-slug\ {01-FRS, 02-Implementation-Plan, 03-Phases, 04-Test-Plan, 05-Test-Results, Test-Case-Coverage.md/.html, scripts, evidence}; E2E-Test-Plan\ {01-Strategy, 02-Data-State-and-Seeding, 03-Suite, 04-Traceability, 05-Results, fixtures}.
 - Same shape at scale: PM Sanitation (master plan, Phase-0..44, Knowledge-Base 00-10 + Gap-Analysis, Test-Suite, Test-Suite-V2, UAT-Deployment); Offline Data Entry (Phase-1..33, E2E-Full-Run-7..18); QC Point (developer package -> Analysis\00..07 -> master plan -> Phase-0..8, primer/slides/walkthrough HTML, rule ids QHP-* used in code, tests and reviews); Water Cycle (per-sub-module folders, Full Test Suite 00-07 with ID prefixes, layers DSK/UI/API/SQL/UNIT and Results\Step-n\).
 - E2E run anatomy (Offline Data Entry\E2E-Full-Run-18): S0\ DB snapshot, seed\, locks\, cleanup\, results-<SUITE>.jsonl (one JSON line per check: id, case, expected, actual, status, evidence, t, chunk, user), run-<SUITE>.sh, run-logs-*, UI-AGENT-BRIEF.md (excellent reusable brief: browser rules, data no-touch list, SELECT-only, PAUSE protocol for writes), UI-STATE.md, E2E-Test-Results.md, Test-Case-Coverage.md/.html.
@@ -48,7 +48,7 @@ Evidence teammates used it: docs\superpowers\{specs,plans} in pharma-mes (2 spec
 - Reusable scripts:
   * docs\Offline Data Entry\E2E-Full-Run-{16,17,18}\scripts\coverage_html.py <md> <html> (~144 lines, the one CLAUDE.md names): move into pharma-sdlc.
   * docs\PM Sanitation\Test-Suite\Results\make_report.py <stepdir> (results.json -> Step report HTML+md, light/dark); per-step build.py variants.
-  * C:\Pharma\.claude\skills\build-release\build-release.ps1.
+  * .claude\skills\build-release\build-release.ps1.
   * Per-run API/UI harness .py/.js in run folders: module-specific, copied forward run to run; only the pattern is reusable.
   * Desktop UI driver "uidrive" was used for desktop testing but lived in %TEMP%\opt-uidrive, which no longer exists: the sdlc needs it rebuilt and kept in a repo. pharma-mes\PharmaPro.UIAutomation.Tests also exists.
 - Test tooling in repos: web-api aspnet-core\test (PharmaSolution.Tests ~5.8k tests, ProductionCycle.Tests with 10 known Yield failures as of 2026-12-22, Web.Tests); UI Karma specs, e2e\ and test2\ Playwright; desktop ServiceLayer/Integration/UIAutomation tests.
@@ -57,7 +57,7 @@ Evidence teammates used it: docs\superpowers\{specs,plans} in pharma-mes (2 spec
 - Also: docs\local-config-patches (README + patches), UAT-Database-Update runbook, docs\walkthroughs.
 
 ## 6. Context from docs\trade-finance-analysis
-00/01 recommend: keep C:\Pharma\CLAUDE.md stages/gates/testing; borrow indexed KB pages, change notes against existing behaviour, open-question register, state file, absorb-codebase; keep workflow+templates+scripts in one repo; script ID allocation/status checks; add Angular/.NET(ABP classic, SQL Server)/WinForms-SP extraction rules, e-sign, audit, FDS->test-case traceability. Do not copy the whole agentic engine (assumes ABP vNext/PostgreSQL; co-author trailer; broad Bash allow).
+00/01 recommend: keep CLAUDE.md stages/gates/testing; borrow indexed KB pages, change notes against existing behaviour, open-question register, state file, absorb-codebase; keep workflow+templates+scripts in one repo; script ID allocation/status checks; add Angular/.NET(ABP classic, SQL Server)/WinForms-SP extraction rules, e-sign, audit, FDS->test-case traceability. Do not copy the whole agentic engine (assumes ABP vNext/PostgreSQL; co-author trailer; broad Bash allow).
 
 ## 7. Standing rules the sdlc must encode
 Process

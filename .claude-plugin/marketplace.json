@@ -1,0 +1,5 @@
+{
+  "name": "pharma-sdlc",
+  "owner": { "name": "Pharma MES team" },
+  "plugins": [{ "name": "pharma", "source": "./", "description": "Pharma MES workflow" }]
+}

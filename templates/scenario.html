@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step {{n}} — scenario</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1c1c1c; --line:#d9d9d9; --soft:#f4f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --fg:#e8e8e8; --line:#383c42; --soft:#202327; } }
+  body { background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; max-width:760px; margin:2rem auto; padding:0 1rem; }
+  section { border:1px solid var(--line); border-radius:8px; padding:1rem; margin:1rem 0; }
+  .why { background:var(--soft); border-radius:6px; padding:.5rem .75rem; }
+</style>
+</head>
+<body>
+<!-- Plain language, no code. A named batch, a named role doing the work, from step 0. -->
+<h1>Step {{n}} — {{title}}</h1>
+<p>{{who}} is working on batch {{batch}}.</p>
+<section><h2>0. Where we start</h2><p>{{start}}</p></section>
+<section><h2>1. {{action}}</h2><p>{{what they see}}</p><p class="why">Why: {{reason}}</p></section>
+<section><h2>Before and after this change</h2><p><b>Before:</b> {{before}}</p><p><b>After:</b> {{after}}</p></section>
+<section><h2>Still open</h2><p>{{open}}</p></section>
+</body>
+</html>

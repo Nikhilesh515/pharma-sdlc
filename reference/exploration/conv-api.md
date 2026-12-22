@@ -1,7 +1,7 @@
 # Pharma MES Web API conventions (as-is, read from code)
 
 Snapshot: branch `feat/printSlipFlowFixes/QcHoldPoint`, HEAD b2aad6b81, with 13 uncommitted modified files. Counts are regex counts over `aspnet-core/src` (obj/bin excluded) and are approximate. No builds, tests or DB queries were run.
-Paths: `S/` = `C:\Pharma\pharma-mes-web\aspnet-core\src\`, `T/` = `...\aspnet-core\test\PharmaSolution.Tests\`, `R/` = `C:\Pharma\pharma-mes-web\`.
+Paths: `S/` = `pharma-mes-web\aspnet-core\src\`, `T/` = `...\aspnet-core\test\PharmaSolution.Tests\`, `R/` = `pharma-mes-web\`.
 
 ## 1. Layout: where new code goes
 - .NET 8, ABP 9.4. Projects: Core (entities `AppEntity/`, 938 files; `Authorization/`), EntityFrameworkCore (DbContext, `Scripts/`), Application (platform: users, settings, notifications, calc setup), Shared (e-signature, QHP, handoff), OrderCycle (287 cs), ProductionCycle (752 cs), Web.Core, Web.Host, Migrator, ReportDesignerConsoleApp.
@@ -63,7 +63,7 @@ Paths: `S/` = `C:\Pharma\pharma-mes-web\aspnet-core\src\`, `T/` = `...\aspnet-co
 - Numbers: configurable series via `IConfigurationSetupAppService.PreviewConfigurationNumber` + `GenerateConfigurationNumberLogic`, minted inside the committing transaction, never on dialog open (`QcProcessing/Services/QcReportNumberService.cs`); fixed formats via counter table + applock (`Slips/SlipNumberService.cs`, SLIP-YY-nnnn).
 
 ## 9. Notifications / action recipients
-- Read `C:\Pharma\.claude\agents\action-recipient-wiring.md` (two-call, analysis first). Notify only when a button completes a `pl_ordercycle_action` node; recipients configured on the destination node; only `profile_id` works; delivery fails open (check RecipientCount); config table `pl_ordercycle_action_recipient` is client-owned (do not script it).
+- Read `.claude\agents\action-recipient-wiring.md` (two-call, analysis first). Notify only when a button completes a `pl_ordercycle_action` node; recipients configured on the destination node; only `profile_id` works; delivery fails open (check RecipientCount); config table `pl_ordercycle_action_recipient` is client-owned (do not script it).
 - Code: `Shared/Handoff/WorkflowHandoff.cs:37` `IWorkflowHandoff.NotifyAsync` (preferred, newer); engine `EntityFrameworkCore/Helper/Messaging/MessageHelper.cs`; thin wrapper exemplar `Shared/Qhp/Notifications/IQcHoldNotifier.cs`. SignalR via `Web.Host/Hubs`, `SignalRPendingTasks` (legacy raw SQL). Hangfire for batch-creation messaging and jobs.
 
 ## 10. Logging, time
@@ -77,7 +77,7 @@ Paths: `S/` = `C:\Pharma\pharma-mes-web\aspnet-core\src\`, `T/` = `...\aspnet-co
 - Hand-written idempotent SQL in `S/PharmaSolution.EntityFrameworkCore/Scripts/YYYY-MM-DD_Thing.sql` (145 .sql under Scripts, 95 dated at top level, ~94 files contain an existence guard or CREATE OR ALTER). Newer scripts: header comment stating purpose, `SET QUOTED_IDENTIFIER ON; XACT_ABORT ON`, `:on error exit`, apply `sqlcmd -b -I -f 65001 -i`. Prefixes: `_Schema_`, `_Seed_`, `_Register_`.
 - Apply to BOTH UAT DBs (.5 Quest_CSV_UAT_QA, .4 Quest_CSV_UAT) and verify by query; local dev DB `Quest_Updated_Backup` is SELECT-only by default. EF reads every mapped column, so script before API deploy (`R/CLAUDE.md`). Reference data (combo values + extended row, settings, modules) counts as schema.
 - Other script locations (legacy/inconsistent): `EntityFrameworkCore/DbScripts`, `Migrator/sql`, `aspnet-core/migrations`, EF `Migrations/` (last 20260708195512; do not add).
-- Deploy: skill `C:\Pharma\.claude\skills\build-release\SKILL.md` builds from committed code into `C:\Pharma\builds\<date>`; order DB scripts -> stop pool -> API -> start -> UI. Secrets via env vars (`R/docs/auth/deployment-secrets.md`).
+- Deploy: skill `.claude\skills\build-release\SKILL.md` builds from committed code into `builds\<date>`; order DB scripts -> stop pool -> API -> start -> UI. Secrets via env vars (`R/docs/auth/deployment-secrets.md`).
 
 ## 13. Tests and build
 - xUnit + NSubstitute + Shouldly + EF InMemory (`T/`, plus `test/PharmaSolution.ProductionCycle.Tests`). ~4200 [Fact]/[Theory] attributes. Only `PharmaSolution.Tests` is in `PharmaSolution.sln`; ProductionCycle.Tests is not listed; `Web.Tests` references a nonexistent `Web.Mvc` project (`Web.Tests.csproj:14`).

@@ -21,8 +21,8 @@
 
 Applies only when the person says so ("work autonomously" or equivalent), and only for the scope they name (default: the current phase). It lifts the gates and the sub-phase stops. Announce each former gate as you pass it.
 
-It does not lift: no branch operations, no commit or push, no database writes beyond the phase's scripts, faithful reporting, and stopping for a real blocker. A commit or self-restart permission needs its own explicit grant, for that scope only.
+It does not lift: no branch operations, no commit or push, no database writes beyond the phase's scripts, faithful reporting, and stopping for a real blocker. It does let Claude start and restart the API and web UI itself. A permission to commit needs its own explicit grant, for that scope only.
 
 ## Servers and apps
 
-The person starts and restarts the API and the web UI, and launches the desktop app. Say which build to start and wait for "it's up". Stop only processes you started.
+Outside autonomous mode the person starts and restarts the API and the web UI. The person always launches the desktop app. Say which build to start and wait for "it's up". Stop only processes you started.
